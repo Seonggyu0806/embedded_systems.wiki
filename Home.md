@@ -53,6 +53,9 @@
 
 ### Raspberry Pi는 그 사이를 연결합니다
 
+<img width="901" height="426" alt="image" src="https://github.com/user-attachments/assets/66b63604-6c0f-4a7b-8d9b-c1cbe03809d4" />
+
+
 Raspberry Pi가 교육에 적합한 이유는 **두 성격을 모두 가지기 때문**입니다.
 
 - Linux · Python · 파일 시스템 · 네트워크를 갖춘 **작은 범용 컴퓨터**입니다.
@@ -81,7 +84,10 @@ Raspberry Pi가 교육에 적합한 이유는 **두 성격을 모두 가지기 �
 | 네트워크 · 영상 | 별도 모듈 필요 | Wi-Fi · Ethernet · HDMI · 카메라 내장 |
 | 잘하는 일 | 정밀 타이밍 센서·모터 제어 | 영상 · AI · 네트워크 · 데이터 처리 |
 
+
+
 > 실제 제품에서는 둘을 **함께** 쓰는 경우도 많습니다. MCU가 실시간 제어를 맡고, SBC가 판단 · 통신 · 저장을 맡는 구조입니다.
+
 
 ---
 
