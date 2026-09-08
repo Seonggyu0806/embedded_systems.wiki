@@ -120,3 +120,116 @@ microSD 한 장에 **부팅 영역과 파일 시스템이 함께** 들어 있습
 - GND 없이 신호선만 연결
 
 ---
+
+
+# 실습
+
+## 🧪 실습 1 — 기본 시스템 정보 확인 (10분)
+
+```bash
+# 장치 이름과 IP 주소
+hostname
+hostname -I
+
+# 운영체제와 커널
+cat /etc/os-release
+uname -a
+
+# CPU, 메모리, 저장공간
+lscpu
+free -h
+df -h
+
+# 날짜와 시간
+timedatectl status
+
+# Python
+python3 --version
+```
+
+**확인 포인트**
+
+- IP 주소가 표시되면 네트워크 연결을 확인할 수 있습니다.
+- 메모리와 저장공간은 **프로젝트 기준선**이 됩니다.
+- 운영체제 · 커널 · Python 버전을 **실습 기록에 남깁니다.**
+
+### 📋 실습 기록표
+
+| 항목 | 확인 명령 | 내 결과 |
+|---|---|---|
+| 호스트 이름 | `hostname` |'localhost' |
+| IP 주소 | `hostname -I` |192.xxx.xxx.xxx |
+| OS 버전 | `cat /etc/os-release` |Ubuntu 26.04 LTS|
+| 커널 | `uname -a` |x86_64 GNU/Linux|
+| 시간대 | `timedatectl status` |현재시각 출력|
+| Python 버전 | `python3 --version` |Python 3.14.4|
+
+---
+
+## 🧪 실습 2 — 첫 Python 프로그램 (7분)
+
+```python
+# hello.py
+from datetime import datetime
+import platform
+import socket
+
+print("Hello, Raspberry Pi!")
+print("Host:", socket.gethostname())
+print("Python:", platform.python_version())
+print("Time:", datetime.now())
+```
+
+```bash
+python3 hello.py
+```
+
+**결과**
+
+```
+Hello, Raspberry Pi!
+Host: localhost
+Python: 3.14.4
+Time: 2026-09-08 17:06:20,379846
+```
+
+**확인 포인트**
+
+- 파일 **저장 위치와 실행 위치가 같은지** 확인합니다. (`pwd`, `ls`)
+- 호스트 이름 · Python 버전 · 시간이 올바른지 봅니다.
+- **오류 메시지는 지우지 말고** 원인 확인에 사용합니다.
+
+---
+
+## 6. 업데이트 · 설정 · 안전한 종료
+
+```bash
+# 패키지 목록 갱신과 업그레이드
+sudo apt update
+sudo apt upgrade
+
+# Raspberry Pi 설정 (I2C, SPI, SSH, 카메라 등)
+sudo raspi-config
+
+# 재부팅
+sudo reboot
+
+# 안전한 종료
+sudo shutdown -h now
+# 또는
+sudo poweroff
+```
+
+**확인 포인트**
+
+- 업데이트 중에는 **전원과 네트워크를 유지**합니다.
+- I2C · SPI · SSH 등 **필요한 인터페이스만** 활성화합니다.
+- 전원 케이블을 뽑기 전에 **반드시 종료 명령을 실행**합니다.
+- 종료 후 **활동 LED가 멈춘 뒤** 전원을 분리합니다.
+
+### 상태 LED 읽기
+
+| LED | 색 | 의미 |
+|---|---|---|
+| PWR | 빨강 | 전원 인가됨 (계속 켜짐이 정상) |
+| ACT | 초록 | microSD 접근 중 — **깜빡이는 동안 전원 차단 금지** |
