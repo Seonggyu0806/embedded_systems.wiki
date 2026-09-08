@@ -20,6 +20,8 @@ Raspberry Pi는 **교육용 저가 컴퓨터**로 출발해, 지금은 프로토
 
 ## 2. Raspberry Pi 4의 하드웨어 구성
 
+<img width="905" height="496" alt="image" src="https://github.com/user-attachments/assets/06e554d9-0f40-4008-95c6-36ac2815ef60" />
+
 | 부품 · 포트 | 설명 |
 |---|---|
 | **SoC** | Broadcom BCM2711, 쿼드코어 Cortex-A72. CPU · GPU · 메모리 제어기 통합 |
@@ -38,6 +40,7 @@ Raspberry Pi는 **교육용 저가 컴퓨터**로 출발해, 지금은 프로토
 - **SoC**는 주요 기능을 한 칩에 통합해 작은 보드를 가능하게 합니다.
 - **RAM**은 전원이 꺼지면 사라지는, 실행 중인 작업 공간입니다.
 - **microSD**는 OS와 데이터가 실제로 남는 곳입니다.
+
 
 > **기록 중 전원을 끄면 파일 시스템과 데이터가 손상될 수 있습니다.** microSD 손상은 1주차에서 가장 흔한 사고입니다.
 
@@ -105,6 +108,8 @@ microSD 한 장에 **부팅 영역과 파일 시스템이 함께** 들어 있습
 
 회로를 연결하기 전에 반드시 확인합니다.
 
+<img width="833" height="474" alt="image" src="https://github.com/user-attachments/assets/594c22af-8003-4b89-8bf7-60d817e615ec" />
+
 1. **GPIO 신호 전압은 3.3V입니다. 5V를 직접 입력하지 않습니다.**
 2. LED에는 **220~330Ω** 정도의 전류 제한 저항을 사용합니다.
 3. 모터 · 릴레이처럼 **큰 전류가 필요한 장치는 드라이버**를 사용합니다. GPIO 직결 금지.
@@ -119,12 +124,17 @@ microSD 한 장에 **부팅 영역과 파일 시스템이 함께** 들어 있습
 - 5V 센서 출력을 GPIO 입력에 직결 (레벨 시프터 필요)
 - GND 없이 신호선만 연결
 
+
+
 ---
 
 
 # 실습
 
 ## 🧪 실습 1 — 기본 시스템 정보 확인 (10분)
+
+<img width="879" height="339" alt="image" src="https://github.com/user-attachments/assets/5a48fad7-3659-4b50-b67c-0a61e7799c16" />
+
 
 ```bash
 # 장치 이름과 IP 주소
