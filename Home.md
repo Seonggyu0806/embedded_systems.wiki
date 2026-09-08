@@ -43,6 +43,8 @@
 
 ## 3. 범용 컴퓨터 vs 전용 컴퓨터
 
+<img width="901" height="426" alt="image" src="https://github.com/user-attachments/assets/66b63604-6c0f-4a7b-8d9b-c1cbe03809d4" />
+
 | 구분 | 범용 (General Purpose) | 전용 (Special Purpose) |
 |---|---|---|
 | 목적 | 다양한 작업 수행 | 정해진 기능 수행 |
@@ -52,8 +54,6 @@
 | 예 | PC, 노트북, 스마트폰 | 세탁기 제어부, 에어백 ECU, 스마트워치 |
 
 ### Raspberry Pi는 그 사이를 연결합니다
-
-<img width="901" height="426" alt="image" src="https://github.com/user-attachments/assets/66b63604-6c0f-4a7b-8d9b-c1cbe03809d4" />
 
 
 Raspberry Pi가 교육에 적합한 이유는 **두 성격을 모두 가지기 때문**입니다.
@@ -119,7 +119,9 @@ Raspberry Pi가 교육에 적합한 이유는 **두 성격을 모두 가지기 �
 
 ## 6. "빠른 처리"와 "실시간 처리"는 다릅니다
 
-이번 주에서 가장 중요한 개념 구분입니다.
+<img width="858" height="378" alt="image" src="https://github.com/user-attachments/assets/8cb17701-0d97-48a4-a607-fe7ba363d32b" />
+
+가장 중요한 개념 구분입니다.
 
 - **빠른(fast) 시스템** — 가능한 한 빨리 결과를 낸다. **평균 성능**이 기준.
 - **실시간(real-time) 시스템** — **정해진 시간 안에** 결과를 낸다. **최악의 경우**가 기준.
@@ -132,7 +134,9 @@ Raspberry Pi가 교육에 적합한 이유는 **두 성격을 모두 가지기 �
 | 마감 위반 | 시스템 실패 · 사고 | 품질 저하로 허용 |
 | 예 | 에어백, ABS, 심박 조율기 | 동영상 스트리밍, UI 반응 |
 
+
 그래서 Linux가 올라간 Raspberry Pi는 **hard real-time에 적합하지 않습니다.** 스케줄러 · 인터럽트 · 가상 메모리 때문에 최악 지연 시간을 보장하기 어렵기 때문입니다.
+
 
 ---
 
