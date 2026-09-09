@@ -20,7 +20,7 @@ Raspberry Pi는 **교육용 저가 컴퓨터**로 출발해, 지금은 프로토
 
 ## 2. Raspberry Pi 4의 하드웨어 구성
 
-<img width="905" height="496" alt="image" src="https://github.com/user-attachments/assets/06e554d9-0f40-4008-95c6-36ac2815ef60" />
+<img width="700" height="378" alt="image" src="https://github.com/user-attachments/assets/7480de52-0d5c-4eaf-b805-befd4e299da6" />
 
 | 부품 · 포트 | 설명 |
 |---|---|
@@ -108,7 +108,7 @@ microSD 한 장에 **부팅 영역과 파일 시스템이 함께** 들어 있습
 
 회로를 연결하기 전에 반드시 확인합니다.
 
-<img width="833" height="474" alt="image" src="https://github.com/user-attachments/assets/594c22af-8003-4b89-8bf7-60d817e615ec" />
+<img width="688" height="383" alt="image" src="https://github.com/user-attachments/assets/36141e49-07b8-4353-abc5-502fbf6cda48" />
 
 1. **GPIO 신호 전압은 3.3V입니다. 5V를 직접 입력하지 않습니다.**
 2. LED에는 **220~330Ω** 정도의 전류 제한 저항을 사용합니다.
