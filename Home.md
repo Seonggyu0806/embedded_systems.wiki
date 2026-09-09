@@ -43,7 +43,7 @@
 
 ## 3. 범용 컴퓨터 vs 전용 컴퓨터
 
-<img width="901" height="426" alt="image" src="https://github.com/user-attachments/assets/66b63604-6c0f-4a7b-8d9b-c1cbe03809d4" />
+<img width="732" height="402" alt="image" src="https://github.com/user-attachments/assets/b317eb30-69e0-4117-b431-74ec8cec87a5" />
 
 | 구분 | 범용 (General Purpose) | 전용 (Special Purpose) |
 |---|---|---|
@@ -67,6 +67,9 @@ Raspberry Pi가 교육에 적합한 이유는 **두 성격을 모두 가지기 �
 ## 4. Arduino(MCU) vs Raspberry Pi(SBC)
 
 둘은 우열 관계가 아니라 **역할이 다른 장비**입니다.
+
+<img width="896" height="468" alt="image" src="https://github.com/user-attachments/assets/ea75a5c3-8e18-45c8-9184-705ff8835bed" />
+
 
 | 항목 | Arduino — MCU | Raspberry Pi 4 — SBC |
 |---|---|---|
