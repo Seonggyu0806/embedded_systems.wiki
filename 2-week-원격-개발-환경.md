@@ -410,20 +410,6 @@ git remote -v
 - `refused`는 서비스와 포트를 확인합니다.
 - 패키지 문제는 선택된 인터프리터가 핵심입니다.
 
-### 통합 실습
-
-| 미션 | 내용 |
-|---|---|
-| A | Remote-SSH에서 `~/projects/week02`를 열고 `.venv` Python 선택 |
-| B | `remote_check.py` 실행 후 hostname·경로·시간 결과 확인 |
-| C | README와 `.gitignore`를 작성하고 커밋·푸시·GitHub 검증 |
-
-### 완료 기준 — 화면이 아니라 실행 증거로 판단
-
-| 원격 증거 | 실행 증거 | 버전 증거 |
-|---|---|---|
-| SSH 표시·`hostname`·`pwd`·`which python`이 Raspberry Pi 환경과 일치 | `remote_check.py` 출력과 Raspberry Pi의 시스템 정보 확인 | 로컬 `git log`의 커밋과 GitHub 커밋 ID가 일치 |
-
 ---
 
 ## 실습 결과
