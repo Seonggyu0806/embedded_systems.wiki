@@ -21,7 +21,7 @@
 | 주차 | 위키 링크 | 주요 작업 내용 (요약) |
 | :---: | :--- | :--- |
 | **1주차** | [🔗 1-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki) | Raspberry Pi 4와 첫 부팅 |
-| **2주차** | [🔗 2-week 바로가기] |  |
+| **2주차** | [🔗 2-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki) | 원격 개발 환경 |
 | **3주차** | [🔗 3-week 바로가기] |  |
 | **4주차** | [🔗 4-week 바로가기] |  |
 | **5주차** | [🔗 5-week 바로가기] |  |
