@@ -447,10 +447,9 @@ git remote -v
 
  <img width="1217" height="273" alt="image" src="https://github.com/user-attachments/assets/07d5423c-74c4-44bd-8a26-92fbd801e16c" />
 
-## 증거
-- 터미널 결과: 
+- hostname, pwd, which python 결과: 
 
-<img width="747" height="113" alt="image" src="https://github.com/user-attachments/assets/ff0af56c-0fdd-434f-aa27-4dba9a76e758" />
+<img width="776" height="211" alt="image" src="https://github.com/user-attachments/assets/c9bac389-191d-480f-ba48-1353cf8d03ca" />
 
 - python 실습 결과:
 
