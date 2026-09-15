@@ -426,28 +426,39 @@ git remote -v
 
 ---
 
-## Wiki 제출 양식 
+## 실습 결과
 
-GitHub Wiki에는 **재현 절차와 문제 해결 결과**를 남깁니다.
 
-```markdown
 ## 환경
 - 장치: Raspberry Pi 4
-- OS: Raspberry Pi OS (버전: )
-- 네트워크: (Wi-Fi/Ethernet, IP: )
-- Python 버전: 
+- OS: Raspberry Pi OS (버전: Linux )
+- 네트워크: (Wi-Fi/Ethernet, IP:192.xxx.xxx.xxx )
+- Python 버전: 3.14.4
 
 ## 절차
-- SSH 별칭: (예: rpi-class)
-- Remote-SSH 연결: (성공/실패, 스크린샷 또는 설명)
-- .venv: (생성/활성화 명령 및 which python 결과)
-- Git 명령: (clone/add/commit/push 로그)
+
+- SSH 별칭
+
+- Remote-SSH 연결: 
+
+<img width="707" height="282" alt="image" src="https://github.com/user-attachments/assets/7686d21d-5e39-4099-bd85-8d687c000820" />
+
+- .venv:
+
+ <img width="1217" height="273" alt="image" src="https://github.com/user-attachments/assets/07d5423c-74c4-44bd-8a26-92fbd801e16c" />
 
 ## 증거
-- 터미널 결과: (hostname, pwd, which python 캡처)
+- 터미널 결과: 
+
+<img width="747" height="113" alt="image" src="https://github.com/user-attachments/assets/ff0af56c-0fdd-434f-aa27-4dba9a76e758" />
+
+- python 실습 결과:
+
+<img width="751" height="115" alt="image" src="https://github.com/user-attachments/assets/8b99e568-58c2-49ce-8bdd-c1faaafa044f" />
+
 - 커밋 링크: (GitHub 커밋 URL)
+
 - 오류 메시지 및 해결 과정: (있었다면 기록)
-```
 
 ---
 
