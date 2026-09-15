@@ -441,10 +441,6 @@ git remote -v
 
 <img width="751" height="115" alt="image" src="https://github.com/user-attachments/assets/8b99e568-58c2-49ce-8bdd-c1faaafa044f" />
 
-- 커밋 링크: (GitHub 커밋 URL)
-
-- 오류 메시지 및 해결 과정: (있었다면 기록)
-
 ---
 
 ## 오늘의 결론
