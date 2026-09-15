@@ -4,9 +4,9 @@
 
 **2주차** Linux와 SSH · Remote-SSH와 GitHub
 
-## 이번 주 목표
+## 목표
 
-1. Linux 경로와 기본 명령을 사용해 프로젝트 파일을 관리한다.
+1. Linux 경로와 기본 명령으로 프로젝트 파일을 관리한다.
 2. SSH와 VS Code Remote-SSH로 Raspberry Pi에 접속한다.
 3. 가상환경과 GitHub로 실행 환경과 변경 이력을 재현한다.
 
@@ -14,36 +14,21 @@
 
 ## 1차시 · Linux와 SSH
 
-### 원격 개발이란
+### 원격 개발 구조
 
-원격 개발은 **화면과 실행 환경을 네트워크로 연결**하는 것입니다.
+화면과 입력은 노트북에, **파일과 실행은 Raspberry Pi에** 있습니다. (직접 연결 / 원격 연결 / 현장 방식 중 이번 주는 원격 연결)
 
-| 방식 | 설명 |
-|---|---|
-| 직접 연결 | Raspberry Pi에 모니터·키보드·마우스를 연결해 작업 |
-| 원격 연결 | 노트북의 화면과 키보드로 Raspberry Pi를 조작 |
-| 현장 방식 | 설치된 장치를 이동하지 않고 여러 시스템을 관리 |
-
-> **핵심**: 화면과 입력은 노트북에, **파일과 실행은 Raspberry Pi에** 있습니다.
 
 <img width="800" height="600" alt="01-remote-dev-overview" src="https://github.com/user-attachments/assets/10671e84-8d8c-4202-bcd5-43d483361808" />
 
 
-### 저장 위치 · 실행 위치 확인 습관
+> 확인 습관: `hostname` · `whoami` · `pwd` · `which python`으로 지금 어디서 실행 중인지 항상 확인합니다.
 
-| 위치 | 담당 |
-|---|---|
-| 노트북 | VS Code 화면 · 키보드 입력 · 브라우저가 동작 |
-| Raspberry Pi | 프로젝트 파일 · Linux 셸 · Python · GPIO가 동작 |
-| 확인 습관 | `hostname` · `whoami` · `pwd` · `which python`으로 현재 환경을 확인 |
 
-### Linux 기본 모델
+### Linux 기본 명령
 
-Raspberry Pi OS는 Linux의 파일·프로세스·네트워크 모델을 사용합니다.
+Raspberry Pi OS는 Linux의 파일(`/` 아래 계층)·셸·권한 모델을 그대로 씁니다.
 
-- **파일 시스템**: 모든 파일은 루트(`/`) 아래의 계층 구조로 배치됩니다.
-- **셸**: 터미널 명령을 해석해 운영체제와 프로그램을 실행합니다.
-- **권한**: 사용자와 그룹에 따라 읽기·쓰기·실행 권한을 구분합니다.
 
 <img width="800" height="600" alt="02-filesystem-and-commands" src="https://github.com/user-attachments/assets/b437471e-d5ec-48e8-89df-5f85b20de51b" />
 
@@ -52,22 +37,11 @@ Raspberry Pi OS는 Linux의 파일·프로세스·네트워크 모델을 사용�
 
 ```bash
 pwd
-ls
-ls -l
 ls -la
-
-# 홈 디렉터리로 이동
-cd ~
-
-# 프로젝트 폴더 생성과 이동
+cd ~                              # 홈 디렉터리로 이동
 mkdir -p ~/projects/week02
 cd ~/projects/week02
-pwd
-```
 
-- `pwd`는 현재 디렉터리를 출력합니다.
-- `ls -la`는 숨김 파일과 권한을 함께 보여줍니다.
-- `~`는 현재 사용자의 홈 디렉터리입니다.
 
 ### 파일 관리 명령
 
@@ -76,15 +50,9 @@ touch hello.py
 cp hello.py hello_backup.py
 mv hello_backup.py backup.py
 cat hello.py
-
-# 삭제 전 다시 확인
-ls -l backup.py
-rm backup.py
+rm backup.py                      # 휴지통 없이 바로 삭제되므로 경로 확인 후 실행
 ```
 
-- `cp`는 복사하고 `mv`는 이동하거나 이름을 바꿉니다.
-- `cat`은 짧은 텍스트 파일을 출력합니다.
-- `rm`은 **휴지통을 거치지 않으므로** 경로를 확인하고 실행합니다.
 
 ### 실행 위치 확인용 Python 스크립트
 
@@ -104,25 +72,11 @@ print("시간:", datetime.now().isoformat(timespec="seconds"))
 python3 system_info.py
 ```
 
-- 호스트 이름이 `raspberrypi`인지 확인합니다.
-- ARM 계열 CPU 정보는 Raspberry Pi에서 실행되었음을 보여줍니다.
-- 코드는 **명령을 실행한 컴퓨터에서** 동작합니다.
+> `sudo`는 패키지·서비스·네트워크 설정 등 **시스템을 바꿀 때만** 씁니다. 이해 못 한 명령은 `sudo`로 실행하지 않습니다.
 
-### 권한과 sudo
+### 네트워크 연결과 SSH
 
-| 구분 | 원칙 |
-|---|---|
-| 일반 작업 | 홈 디렉터리의 파일 편집과 Python 실행은 일반 사용자로 수행 |
-| 시스템 변경 | 패키지·서비스·네트워크 설정은 필요할 때만 `sudo` 사용 |
-| 안전 원칙 | 이해하지 못한 명령을 `sudo`로 실행하지 않음 |
-
-### 원격 연결의 세 요소
-
-| 요소 | 설명 |
-|---|---|
-| IP 주소 | 네트워크에서 Raspberry Pi라는 컴퓨터를 식별 |
-| 포트 | 그 컴퓨터 안의 SSH 서비스를 식별하며 기본값은 TCP 22 |
-| 사용자·인증 | 어떤 계정으로 접속할지와 비밀번호 또는 키를 확인 |
+Raspberry Pi를 찾으려면 **IP 주소**(장치 식별) · **포트**(SSH 서비스, 기본 TCP 22) · **사용자·인증**(계정/비밀번호) 세 가지가 필요합니다.
 
 ### 네트워크 연결 방식 
 
@@ -174,11 +128,9 @@ hostname -I
 exit
 ```
 
-- 처음 접속할 때 호스트 키와 대상 IP를 확인합니다.
-- 프롬프트의 사용자·호스트 이름을 확인합니다.
-- `exit` 후 노트북 프롬프트로 돌아왔는지 봅니다.
+### SSH 별칭 등록 (`~/.ssh/config`) 
 
-### SSH 별칭 등록 (`~/.ssh/config`)
+> IP가 바뀌어도 한 곳만 고치면 됩니다.
 
 ```ssh-config
 Host rpi-class
@@ -192,11 +144,9 @@ Host rpi-class
 ssh rpi-class
 ```
 
-- `Host`는 사람이 기억할 별칭입니다.
-- IP가 바뀌면 `HostName` 한 곳만 수정합니다.
-- 여러 Raspberry Pi를 서로 다른 별칭으로 관리합니다.
-
 ### SCP로 파일 전송
+
+> 원본→목적지 순서, 콜론 뒤는 원격 경로입니다.
 
 ```bash
 # 노트북 → Raspberry Pi
@@ -209,13 +159,10 @@ scp student@192.168.0.25:/home/student/projects/week02/hello.py .
 scp -r project student@192.168.0.25:~/projects/
 ```
 
-- 전송 방향은 명령에서 원본과 목적지 순서로 결정됩니다.
-- 콜론 뒤의 경로는 원격 컴퓨터의 경로입니다.
-- 큰 프로젝트는 Git을 사용하는 편이 효율적입니다.
 
 > 명령과 코드에는 **SSH**, 그래픽 화면이 필요할 때만 **VNC**를 사용합니다.
 
-<img width="1672" height="941" alt="08-ssh-vs-vnc" src="https://github.com/user-attachments/assets/62af4433-12a8-47ac-963e-6a967886fc7e" />
+<img width="800" height="600" alt="08-ssh-vs-vnc" src="https://github.com/user-attachments/assets/62af4433-12a8-47ac-963e-6a967886fc7e" />
 
 
 ### 실습 흐름
@@ -239,17 +186,7 @@ scp -r project student@192.168.0.25:~/projects/
 
 ## VS Code와 GitHub로 원격 개발 흐름 완성
 
-파일 편집·가상환경·실행·커밋·푸시를 Raspberry Pi 프로젝트 안에서 연결합니다.
-
-### Remote-SSH 구조
-
-| 계층 | 역할 |
-|---|---|
-| 로컬 (노트북) | VS Code 화면 · 입력 · 명령 팔레트 · 결과 확인 |
-| 원격 (Raspberry Pi) | VS Code Server · 프로젝트 파일 · 터미널 · Python |
-| 하드웨어 | 원격 Python이 Raspberry Pi의 GPIO와 센서에 접근 |
-
-> VS Code **화면은 노트북**에 있지만 **개발 환경은 Raspberry Pi**에 있습니다.
+VS Code **화면은 노트북**, **개발 환경은 Raspberry Pi**에 있습니다.
 
 <img width="800" height="600" alt="09-remote-ssh-architecture" src="https://github.com/user-attachments/assets/df991984-9bc8-4026-bbb4-51006c163740" />
 
@@ -281,11 +218,7 @@ which python3
 
 ### 가상환경(.venv)이 필요한 이유
 
-| 목적 | 설명 |
-|---|---|
-| 시스템 보호 | 운영체제의 Python과 패키지 설치를 분리 |
-| 버전 재현 | 프로젝트별 패키지와 버전을 `requirements.txt`로 기록 |
-| 충돌 방지 | 서로 다른 프로젝트가 다른 패키지 버전을 사용 가능 |
+시스템 Python 보호·버전 재현·패키지 충돌 방지를 위해 프로젝트마다 분리합니다.
 
 <img width="800" height="600" alt="10-venv-isolation" src="https://github.com/user-attachments/assets/687091ba-08b6-4773-acf4-6dd973e1d911" />
 
