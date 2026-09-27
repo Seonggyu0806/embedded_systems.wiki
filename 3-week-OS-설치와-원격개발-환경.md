@@ -2,7 +2,6 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Raspberry Pi 4 원격 개발 환경 구축</h1>
 <blockquote>
-<p>컴퓨터공학과 임베디드 시스템 실습
 핫스팟 무선 연결 → SSH 접속 → VS Code Remote-SSH → Python 실행 → GitHub 업로드</p>
 </blockquote>
 <hr>
