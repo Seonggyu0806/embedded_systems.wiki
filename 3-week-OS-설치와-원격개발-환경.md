@@ -8,16 +8,16 @@
 <hr>
 <h2>목차</h2>
 <ol>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#1-%EC%8B%A4%EC%8A%B5-%ED%99%98%EA%B2%BD">실습 환경</a></li>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#2-%EB%85%B8%ED%8A%B8%EB%B6%81%EC%97%90%EC%84%9C-raspberry-pi-%EC%B0%BE%EA%B8%B0">노트북에서 Raspberry Pi 찾기</a></li>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#3-%EC%B2%AB-ssh-%EC%A0%91%EC%86%8D%EA%B3%BC-%ED%98%B8%EC%8A%A4%ED%8A%B8-%ED%82%A4-%ED%99%95%EC%9D%B8">첫 SSH 접속과 호스트 키 확인</a></li>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#4-raspberry-pi-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EC%83%81%ED%83%9C-%ED%99%95%EC%9D%B8">Raspberry Pi 네트워크 상태 확인</a></li>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#5-%ED%95%AB%EC%8A%A4%ED%8C%9F-%EC%84%A4%EC%A0%95">핫스팟 설정</a></li>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#6-vs-code-remote-ssh-%EC%97%B0%EA%B2%B0">VS Code Remote-SSH 연결</a></li>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#7-%EC%9B%90%EA%B2%A9-python-%ED%8C%8C%EC%9D%BC-%EC%9E%91%EC%84%B1%EA%B3%BC-%EC%8B%A4%ED%96%89">원격 Python 파일 작성과 실행</a></li>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#8-git-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%A0%80%EC%9E%A5%EC%86%8C-clone">Git 설정과 저장소 clone</a></li>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#9-%EC%BB%A4%EB%B0%8B%EA%B3%BC-github-%EC%97%85%EB%A1%9C%EB%93%9C">커밋과 GitHub 업로드</a></li>
-<li><a href="https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#11-%EC%8B%A4%EC%8A%B5-%EA%B2%B0%EA%B3%BC-%EC%A0%95%EB%A6%AC">실습 결과 정리</a></li>
+<li>실습 환경</li>
+<li>노트북에서 Raspberry Pi 찾기</li>
+<li>첫 SSH 접속과 호스트 키 확인</li>
+<li>Raspberry Pi 네트워크 상태 확인</li>
+<li>핫스팟 설정</li>
+<li>VS Code Remote-SSH 연결</li>
+<li>원격 Python 파일 작성과 실행</li>
+<li>Git 설정과 저장소 clone</li>
+<li>커밋과 GitHub 업로드</li>
+<li>실습 결과 정리</li>
 </ol>
 <hr>
 <h2>1. 실습 환경</h2>
@@ -54,21 +54,6 @@ GitHub 저장소 | https://github.com/Seonggyu0806/embedded_systems
 </html> Raspberry Pi 4 원격 개발 환경 구축
 
 > 핫스팟 무선 연결 → SSH 접속 → VS Code Remote-SSH → Python 실행 → GitHub 업로드
-
----
-
-## 목차
-
-1. [[실습 환경](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#1-%EC%8B%A4%EC%8A%B5-%ED%99%98%EA%B2%BD)](1-실습-환경)
-2. [[노트북에서 Raspberry Pi 찾기](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#2-%EB%85%B8%ED%8A%B8%EB%B6%81%EC%97%90%EC%84%9C-raspberry-pi-%EC%B0%BE%EA%B8%B0)](2-노트북에서-raspberry-pi-찾기)
-3. [[첫 SSH 접속과 호스트 키 확인](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#3-%EC%B2%AB-ssh-%EC%A0%91%EC%86%8D%EA%B3%BC-%ED%98%B8%EC%8A%A4%ED%8A%B8-%ED%82%A4-%ED%99%95%EC%9D%B8)](3-첫-ssh-접속과-호스트-키-확인)
-4. [[Raspberry Pi 네트워크 상태 확인](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#4-raspberry-pi-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EC%83%81%ED%83%9C-%ED%99%95%EC%9D%B8)](4-raspberry-pi-네트워크-상태-확인)
-5. [[핫스팟 설정](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#5-%ED%95%AB%EC%8A%A4%ED%8C%9F-%EC%84%A4%EC%A0%95)](5-핫스팟-설정)
-6. [[VS Code Remote-SSH 연결](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#6-vs-code-remote-ssh-%EC%97%B0%EA%B2%B0)](6-vs-code-remote-ssh-연결)
-7. [[원격 Python 파일 작성과 실행](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#7-%EC%9B%90%EA%B2%A9-python-%ED%8C%8C%EC%9D%BC-%EC%9E%91%EC%84%B1%EA%B3%BC-%EC%8B%A4%ED%96%89)](7-원격-python-파일-작성과-실행)
-8. [[Git 설정과 저장소 clone](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#8-git-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%A0%80%EC%9E%A5%EC%86%8C-clone)](8-git-설정과-저장소-clone)
-9. [[커밋과 GitHub 업로드](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#9-%EC%BB%A4%EB%B0%8B%EA%B3%BC-github-%EC%97%85%EB%A1%9C%EB%93%9C)](9-커밋과-github-업로드)
-10. [[실습 결과 정리](https://claude.ai/chat/670f3410-5d97-4f90-aa61-d945194bb4a6#11-%EC%8B%A4%EC%8A%B5-%EA%B2%B0%EA%B3%BC-%EC%A0%95%EB%A6%AC)](10-실습-결과-정리)
 
 ---
 
