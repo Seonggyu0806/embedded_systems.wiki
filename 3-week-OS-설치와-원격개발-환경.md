@@ -379,7 +379,7 @@ git status
 
 ```bash
 git add remote_check.py
-git commit -m "파이썬 스크립트 추가"
+git commit -m "python script add"
 ```
 
 ### push
