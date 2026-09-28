@@ -22,7 +22,7 @@
 | :---: | :--- | :--- |
 | **1주차** | [🔗 1-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/1-week-Raspberry-Pi-4와-첫-부팅) | Raspberry Pi 4와 첫 부팅 |
 | **2주차** | [🔗 2-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/2-week-원격-개발-환경) | 원격 개발 환경 |
-| **3주차** | [🔗 3-week 바로가기] |  |
+| **3주차** | [🔗 3-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/3-week-OS-%EC%84%A4%EC%B9%98%EC%99%80-%EC%9B%90%EA%B2%A9%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD) |OS 설치와 원격개발 |
 | **4주차** | [🔗 4-week 바로가기] |  |
 | **5주차** | [🔗 5-week 바로가기] |  |
 | **6주차** | [🔗 6-week 바로가기] |  |
