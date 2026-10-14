@@ -23,8 +23,8 @@
 | **1주차** | [🔗 1-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/1-week-Raspberry-Pi-4와-첫-부팅) | Raspberry Pi 4와 첫 부팅 |
 | **2주차** | [🔗 2-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/2-week-원격-개발-환경) | 원격 개발 환경 |
 | **3주차** | [🔗 3-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/3-week-OS-%EC%84%A4%EC%B9%98%EC%99%80-%EC%9B%90%EA%B2%A9%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD) |OS 설치와 원격개발 |
-| **4주차** | [🔗 4-week 바로가기] |  |
-| **5주차** | [🔗 5-week 바로가기] |  |
+| **4주차** | [🔗 4-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/4-week-GPIO-%EC%B6%9C%EB%A0%A5%EA%B3%BC-LED-%EC%A0%9C%EC%96%B4) |GPIO 출력과 LED 제어|
+| **5주차** | [🔗 5-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/5-week-GPIO-%EC%9E%85%EB%A0%A5%EA%B3%BC-%EC%8A%A4%EC%9C%84%EC%B9%98-%EC%A0%9C%EC%96%B4) |GPIO 입력과 스위치 제어|
 | **6주차** | [🔗 6-week 바로가기] |  |
 | **7주차** | [🔗 7-week 바로가기] |  |
 | **8주차** | [🔗 8-week 바로가기] |  |
