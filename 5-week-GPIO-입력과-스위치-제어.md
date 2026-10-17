@@ -106,7 +106,7 @@ LED | 1
 
 ### 5. 4핀 푸시버튼 구조
 
-<img width="796" height="456" alt="image" src="https://github.com/user-attachments/assets/053be8bc-d58c-4b2a-9faa-b46c10dc249c" />
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/053be8bc-d58c-4b2a-9faa-b46c10dc249c" />
 
 
 ### 핀 연결
