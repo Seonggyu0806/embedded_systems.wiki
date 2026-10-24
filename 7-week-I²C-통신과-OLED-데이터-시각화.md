@@ -1,4 +1,4 @@
-# 7주차 실습 보고서 — I²C 통신과 OLED 데이터 시각화
+# I²C 통신과 OLED 데이터 시각화
 
 ## 1. 실습 목표
 - GPIO 직접 연결과 I²C 통신의 차이를 이해한다.
@@ -20,6 +20,12 @@
 ### 3.1 GPIO 직접 연결의 한계
 장치마다 별도의 GPIO를 쓰면 장치가 늘어날수록 핀과 배선이 빠르게 늘어나 관리가 어렵다. 통신 버스를 쓰면 여러 장치가 같은 신호선을 공유할 수 있어 연결이 단순해진다.
 
+<img width="800" height="400" alt="I2C_OLED pptx" src="https://github.com/user-attachments/assets/3201d4bb-d695-44ae-bcc4-90bc686a1139" />
+
+> **GPIO 직접 연결 vs I²C 공유 버스**
+
+왼쪽처럼 LED·버튼마다 GPIO를 하나씩 쓰면 장치 수만큼 핀과 선이 필요하다. 오른쪽 I²C 방식은 여러 장치가 전원(VCC·GND)과 신호선 두 개(SDA·SCL)를 함께 쓰고, 각 장치를 주소로 구분한다.
+
 ### 3.2 통신 방식 비교
 | 구분 | UART | I²C | SPI |
 |---|---|---|---|
@@ -34,6 +40,32 @@
 | SCL (클록선) | 각 비트를 읽는 시점을 알려 주는 클록 신호. SCL이 HIGH일 때 SDA 값은 안정되어 있어야 함 |
 | Controller / Target | Raspberry Pi(Controller)가 통신을 시작하고, 주소로 선택된 장치(Target)가 응답 |
 
+<img width="600" height="300" alt="I2C_OLED1 pptx" src="https://github.com/user-attachments/assets/d703c2a3-9a40-421f-a4a7-5496f353fbaf" />
+
+>**컨트롤러와 공유 버스, 장치 주소**
+
+Raspberry Pi가 공유 버스의 SDA·SCL로 통신을 시작하면, 버스에 연결된 OLED(0x3C), 온도 센서(0x48), RTC(0x68), ADC(0x49) 중 호출된 주소의 장치만 응답한다.
+
+**신호 타이밍과 통신 순서**
+
+<img width="600" height="300" alt="I2C_OLED2 pptx" src="https://github.com/user-attachments/assets/2f04b802-d3ad-4fd0-9bc8-d3fb48edae3b" />
+
+> **I²C 타이밍도**
+
+| 순서 | 구간 | 내용 |
+|---|---|---|
+| 1 | START | SCL이 HIGH인 상태에서 SDA가 HIGH → LOW로 바뀌면 통신 시작 |
+| 2 | 주소 (7비트) | 통신할 장치의 주소 A6~A0을 보냄 |
+| 3 | R/W (1비트) | 읽기(1)인지 쓰기(0)인지 지정 |
+| 4 | ACK | 해당 주소의 장치가 SDA를 LOW로 당겨 응답 |
+| 5 | 데이터 (8비트) | D7~D0 전송, 바이트마다 ACK로 수신 확인 |
+| 6 | STOP | SCL이 HIGH인 상태에서 SDA가 LOW → HIGH로 바뀌면 통신 종료 |
+
+- **SCL이 HIGH인 동안 SDA는 안정**되어 있어야 하며, 수신 장치는 이 구간에서 데이터를 읽는다.
+- **SCL이 LOW인 동안에만 SDA를 바꿀 수 있고**, 다음에 SCL이 HIGH가 되면 바뀐 값이 유효해진다.
+- 따라서 SCL이 HIGH일 때 SDA가 바뀌는 경우는 일반 데이터가 아니라 START·STOP 신호로 구분된다.
+- `i2cdetect`에서 `3c`가 보인 것은 주소 0x3C를 보냈을 때 OLED가 4번 ACK로 응답했다는 뜻이다.
+
 ### 3.4 주소
 - 같은 버스의 장치는 **7비트 주소**로 구분하며 보통 `0x3C`처럼 16진수로 표기한다.
 - 같은 주소의 장치 두 개는 한 버스에서 구분할 수 없다(주소 충돌).
@@ -41,6 +73,7 @@
 
 ### 3.5 풀업 저항
 I²C 장치는 선을 LOW로 당기는 방식(open-drain)으로 통신한다. 아무 장치도 선을 당기지 않을 때는 풀업 저항이 SDA·SCL을 HIGH로 유지한다. Raspberry Pi 4의 GPIO2·GPIO3에는 풀업 저항이 내장되어 있고, OLED 모듈에도 풀업 저항이 포함된 경우가 많다.
+
 
 ## 4. 회로 구성
 
