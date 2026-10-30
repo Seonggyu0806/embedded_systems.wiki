@@ -28,7 +28,7 @@
 | **6주차** | [🔗 6-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/6-week-GPIO-%EC%9E%85%EB%A0%A5%EA%B3%BC-%EC%8A%A4%EC%9C%84%EC%B9%98-%EC%A0%9C%EC%96%B4) |GPIO 입력과 스위치 제어|
 | **7주차** | [🔗 7-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/7-week-%EC%84%BC%EC%84%9C-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%99%80-%EC%98%A8%C2%B7%EC%8A%B5%EB%8F%84-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%B8%A1%EC%A0%95)|센서 인터페이스와 온·습도 데이터 측정|
 | **7주차** | [🔗 7-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/7-week-I%C2%B2C-%ED%86%B5%EC%8B%A0%EA%B3%BC-OLED-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94)|I²C 통신과 OLED 데이터 시각화|
-| **8주차** | [🔗 8-week 바로가기] |  |
+| **8주차** | [🔗 8-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/8-week-%ED%8C%80%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B8%B0%ED%9A%8D%EC%84%9C) |팀프로젝트 기획서|
 | **9주차** | [🔗 9-week 바로가기] |  |
 | **10주차**| [🔗 10-week 바로가기] |  |
 | **11주차**| [🔗 11-week 바로가기] |  |
