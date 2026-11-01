@@ -91,10 +91,15 @@ I²C 장치는 선을 LOW로 당기는 방식(open-drain)으로 통신한다. �
 ### 4.2 배선 사진
 
 <img width="600" height="300" alt="배선사진" src="https://github.com/user-attachments/assets/350ba86a-b774-4431-971a-4f8e596f6a91" />
+ 
+<img width="300" height="600" alt="KakaoTalk_20261101_220135786" src="https://github.com/user-attachments/assets/e92e5fbf-2983-417a-8a60-095c477b2cf6" />
 
 > **실제 배선도 사진**
 
 <img width="600" height="400" alt="배선도" src="https://github.com/user-attachments/assets/b09bd3a8-5063-42b3-818b-1d9b26c575b5" />
+
+<img width="600" height="400" alt="oled_breadboard_dht22_direct_wiring" src="https://github.com/user-attachments/assets/300d9aab-c11c-4533-9307-09f53c199491" />
+
 
 >**배선도 이미지**
 
@@ -236,20 +241,76 @@ display.show()
 
 > **고정값 화면 사진**
 
-## 7. 미션 B·C — 센서값 표시와 경고 (진행 예정)
+## 7. 미션 B·C — 센서값 표시와 경고
 
-### 7.1 미진행 사유
-미션 B·C는 DHT22와 OLED를 동시에 연결해야 하므로 Raspberry Pi 핀 5개(3.3V, GND, GPIO17, GPIO2, GPIO3)에 수-암 점퍼선이 필요하다. 보유한 수-암 점퍼선이 4개여서 이번에는 진행하지 못했고, 점퍼선을 확보한 뒤 이어서 진행한다. 코드(`oled_dht.py`)는 미리 작성해 두었다.
+처음에는 수-암 점퍼선이 부족해 미션 A까지만 진행했고, 이후 암-암 점퍼선으로 DHT22를 Raspberry Pi에 직접 연결해(4.1 참조) 미션 B·C를 완료했다.
 
-### 7.2 준비한 코드 구조 (`oled_dht.py`)
+### 7.1 코드 구조 (`oled_dht.py`)
 | 단계 | 내용 |
 |---|---|
-| 초기화 (1회) | DHT22(GPIO17), I²C 버스, OLED 객체 생성 |
+| 초기화 (1회) | DHT22(GPIO17), I²C 버스, OLED 객체를 반복문 전에 한 번만 생성 |
 | 반복 (2초) | 측정 → `None`·범위 검증 → 정상이면 값 표시, 예외면 `Sensor Error` 표시 → `show()` |
 | 미션 C 경고 | 온도 30℃ 이상 또는 습도 70% 이상이면 `!! WARNING !!`과 원인 표시 |
+| 상태 집계 | 화면 맨 아래에 정상(`OK`)·오류(`ERR`) 누적 횟수 표시 |
 | 종료 | Ctrl+C 시 화면 지우기와 센서 정리를 분리해 한쪽이 실패해도 다른 쪽은 정리되게 함 |
 
-> (점퍼선 확보 후 실행 결과·정상/경고/오류 화면 사진 추가)
+```python
+TEMP_WARN = 30.0          # 미션 C: 온도 30℃ 이상 경고
+HUMI_WARN = 70.0          # 미션 C: 습도 70% 이상 경고
+
+warn_t = t >= TEMP_WARN
+warn_h = h >= HUMI_WARN
+if warn_t or warn_h:
+    display.text("!! WARNING !!", 0, 28, 1)
+    ...
+    display.text(reason, 0, 40, 1)       # 경고 원인
+else:
+    display.text("Status: OK", 0, 28, 1)
+display.text(f"OK:{ok_count} ERR:{err_count}", 0, 54, 1)
+```
+
+### 7.2 미션 B — 센서값 2초 갱신
+
+<img width="600" height="300" alt="KakaoTalk_20261101_220135786_01" src="https://github.com/user-attachments/assets/3ad89fb2-2244-42ae-b54c-5f62a4ab87aa" />
+
+> (정상 화면 사진 — `T: 25.6 C`, `H: 60.7 %RH`, `Status: OK`, `OK:30 ERR:5`)
+
+| 항목 | 화면 표시 |
+|---|---|
+| 온도 | 25.6 ℃ |
+| 습도 | 60.7 %RH |
+| 상태 | `Status: OK` (경고 기준 미만) |
+| 누적 | 정상 30회 / 오류 5회 |
+
+- DHT22에서 읽은 값이 검증을 통과한 뒤 2초마다 OLED에 갱신되었다. 이전 실습의 고정값(25.4℃, 61.2%RH) 대신 **실제 측정값**이 표시된다.
+- 35회 중 5회(약 14%)가 오류로 집계되었지만 프로그램은 멈추지 않고 다음 측정을 이어갔다. 오류가 난 회차에는 이전 정상값을 지우고 `Sensor Error` 화면을 표시하도록 구현해, 오래된 값이 새 측정값처럼 남지 않게 했다.
+- `ERR` 카운트가 화면에 함께 표시되어, 센서 통신 상태를 터미널 없이 OLED만으로 확인할 수 있다.
+
+### 7.3 미션 C — 습도 경고
+
+센서에 입김을 불어 습도를 높여 경고 경로를 확인했다.
+
+<img width="600" height="300" alt="KakaoTalk_20261101_220135786_02" src="https://github.com/user-attachments/assets/39fbd522-3f52-4597-a0ce-c13e0fd3a3d3" />
+
+> (경고 화면 사진 — `H: 76.6 %RH`, `!! WARNING !!`, `HUMI >= 70%`, `OK:41 ERR:6`)
+
+| 항목 | 화면 표시 |
+|---|---|
+| 온도 | 26.0 ℃ (기준 30℃ 미만) |
+| 습도 | **76.6 %RH** (기준 70% 이상) |
+| 경고 | `!! WARNING !!` / `HUMI >= 70%` |
+| 누적 | 정상 41회 / 오류 6회 |
+
+- 습도가 60.7% → 76.6%로 오르자 `Status: OK` 대신 경고 문구와 **원인(`HUMI >= 70%`)**이 표시되었다. 온도는 기준 미만이어서 습도 경고만 표시되었다.
+- 경고 판단은 None·범위 검증을 통과한 값에만 적용된다. 즉 "믿을 수 있는 값"으로 확인된 뒤에 경고 여부를 판단한다.
+- 입김을 멈추면 습도가 내려가 다시 `Status: OK`로 돌아간다.
+
+### 7.4 결과 정리
+| 미션 | 요구 사항 | 결과 |
+|---|---|---|
+| A | OLED 주소 탐색, 이름과 Embedded System 표시 | ✅ `0x3C` 확인, 문자 출력 |
+| B | 온도·습도 2초 갱신, 값·단위·오류 표시 | ✅ 실측값 갱신, 오류 시 프로그램 유지 |
+| C | 온도 30℃ 또는 습도 70% 이상이면 경고 | ✅ 습도 76.6%에서 경고와 원인 표시 |
 
 ## 8. 트러블슈팅
 
