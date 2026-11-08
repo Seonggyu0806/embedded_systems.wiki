@@ -4,6 +4,8 @@
 
 > 팀원: 박성규, 김성훈, 박태석
 
+>프로젝트 기획서([Sonmal_embedded.html](https://github.com/user-attachments/files/34544753/Sonmal_embedded.html))
+
 ---
 # 프로젝트 주제 3가지 선정
 
