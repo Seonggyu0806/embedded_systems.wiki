@@ -30,7 +30,7 @@
 | **7주차** | [🔗 7-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/7-week-I%C2%B2C-%ED%86%B5%EC%8B%A0%EA%B3%BC-OLED-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94)|I²C 통신과 OLED 데이터 시각화|
 | **8주차** | [🔗 8-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/8-week-%ED%8C%80%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B8%B0%ED%9A%8D%EC%84%9C) |팀프로젝트 기획서|
 | **9주차** | [🔗 9-week 바로가기] |휴강|
-| **10주차**| [🔗 10-week 바로가기] |  |
+| **10주차**| [🔗 10-week 바로가기] |10 week 센서데이터 저장: CSV에서 SQLite와 자동 리포트까지|
 | **11주차**| [🔗 11-week 바로가기] |  |
 | **12주차**| [🔗 12-week 바로가기] |  |
 | **13주차**| [🔗 13-week 바로가기] |  |
