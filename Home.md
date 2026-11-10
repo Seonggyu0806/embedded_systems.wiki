@@ -32,7 +32,7 @@
 | **9주차** | [🔗 9-week 바로가기] |휴강|
 | **10주차**| [🔗 10-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/10-week-%EC%84%BC%EC%84%9C%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%80%EC%9E%A5:-CSV%EC%97%90%EC%84%9C-SQLite%EC%99%80-%EC%9E%90%EB%8F%99-%EB%A6%AC%ED%8F%AC%ED%8A%B8%EA%B9%8C%EC%A7%80) |센서데이터 저장: CSV에서 SQLite와 자동 리포트까지|
 | **11주차**| [🔗 11-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/11-week-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%99%80-%EC%9B%B9-%EC%A0%9C%EC%96%B4-REST-API%EC%99%80-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C)|네트워크와 웹 제어 REST API와 대시보드|
-| **12주차**| [🔗 12-week 바로가기] |  |
+| **12주차**| [🔗 12-week 바로가기] | 휴강 |
 | **13주차**| [🔗 13-week 바로가기] |  |
 | **14주차**| [🔗 14-week 바로가기] |  |
 | **15주차**| [🔗 15-week 바로가기] |  |
