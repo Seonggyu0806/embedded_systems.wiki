@@ -42,7 +42,7 @@
 | 주차 | 위키 링크 | 팀 프로젝트 작업 내용 (요약) |
 | :---: | :--- | :--- |
 | **1주차** | [🔗 1-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B3%B4%EA%B3%A0%EC%84%9C-1-week-%5B2026%E2%80%9011%E2%80%9002%5D) | 준비단계 |
-| **2주차** | [🔗 2-week 바로가기] | 인식·해석 |
+| **2주차** | [🔗 2-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B3%B4%EA%B3%A0%EC%84%9C-2-week-%5B2026%E2%80%9011%E2%80%9009%5D) | 인식·해석 |
 | **3주차** | [🔗 3-week 바로가기] |인식·해석 마무리|
 | **4주차** | [🔗 4-week 바로가기] |직원 화면|
 | **5주차** | [🔗 5-week 바로가기] |쌍방향|
