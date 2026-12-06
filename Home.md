@@ -32,10 +32,6 @@
 | **9주차** | [🔗 9-week 바로가기] |휴강|
 | **10주차**| [🔗 10-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/10-week-%EC%84%BC%EC%84%9C%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%80%EC%9E%A5:-CSV%EC%97%90%EC%84%9C-SQLite%EC%99%80-%EC%9E%90%EB%8F%99-%EB%A6%AC%ED%8F%AC%ED%8A%B8%EA%B9%8C%EC%A7%80) |센서데이터 저장: CSV에서 SQLite와 자동 리포트까지|
 | **11주차**| [🔗 11-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/11-week-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%99%80-%EC%9B%B9-%EC%A0%9C%EC%96%B4-REST-API%EC%99%80-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C)|네트워크와 웹 제어 REST API와 대시보드|
-| **12주차**| [🔗 12-week 바로가기] | 휴강 |
-| **13주차**| [🔗 13-week 바로가기] |  |
-| **14주차**| [🔗 14-week 바로가기] |  |
-| **15주차**| [🔗 15-week 바로가기] |  |
 
 # Embedded_Systems 팀프로젝트 작업 보고서
 
@@ -47,6 +43,8 @@
 | **4주차** | [🔗 4-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B3%B4%EA%B3%A0%EC%84%9C-4-week-%5B2026%E2%80%9011%E2%80%9023%5D) |직원 화면|
 | **5주차** | [🔗 5-week 바로가기](https://github.com/Seonggyu0806/embedded_systems/wiki/%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B3%B4%EA%B3%A0%EC%84%9C-5-week-%5B2026%E2%80%9011%E2%80%9030%5D) |쌍방향|
 | **6주차** | [🔗 6-week 바로가기] |시현 및 피드백 마무리|
+
+> 📍 **[팀프로젝트 작업현황 로드맵](https://github.com/Seonggyu0806/embedded_systems/wiki/임베디드-작업현황-로드맵)** — 단계별 진행 상황과 12/14 시연까지 남은 일
 
 
 
