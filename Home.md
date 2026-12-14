@@ -46,7 +46,9 @@
 
 > 📘 **[팀 프로젝트 개요](https://github.com/Seonggyu0806/embedded_systems/wiki/%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)** — 장치 구성, 시연 시나리오, 왜 이렇게 만들었나
 
-> 📍 **[팀 프로젝트 작업현황 로드맵](https://github.com/Seonggyu0806/embedded_systems/wiki/%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9E%91%EC%97%85%ED%98%84%ED%99%A9-%EB%A1%9C%EB%93%9C%EB%A7%B5)** — 단계별 진행 상황과 12/14 시연까지 남은 일
+> 📍 **[팀 프로젝트 작업현황 로드맵](https://github.com/Seonggyu0806/embedded_systems/wiki/%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9E%91%EC%97%85%ED%98%84%ED%99%A9-%EB%A1%9C%EB%93%9C%EB%A7%B5)** — 단계별 진행 상황
+
+>📋 **[팀 프로젝트 최종보고서](https://github.com/Seonggyu0806/embedded_systems/wiki/%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%B5%9C%EC%A2%85-%EB%B3%B4%EA%B3%A0%EC%84%9C)** - 프로젝트 내용과,팀원들 느낀점 
 
 
 
